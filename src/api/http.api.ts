@@ -64,14 +64,32 @@ export class HttpApi implements IGenericAPI {
 				});
 			}
 
+			const requestOptions = { ...options, ...(requestOption?.signal && { signal: requestOption.signal }) };
+			if (!requestOption?.requestStream && options.data) {
+				const headers: http.RequestOptions['headers'] = requestOptions.headers;
+				const headerNames = Array.isArray(headers)
+					? headers.filter((_, index) => index % 2 === 0)
+					: Object.keys(headers ?? {});
+				const hasBodyFraming = headerNames.some((name) => {
+					const lowerCaseName = name.toLowerCase();
+					return lowerCaseName === 'content-length' || lowerCaseName === 'transfer-encoding';
+				});
+				if (!hasBodyFraming) {
+					const contentLength = Buffer.byteLength(options.data, 'utf8');
+					requestOptions.headers = Array.isArray(headers)
+						? [...headers, 'Content-Length', String(contentLength)]
+						: { ...headers, 'Content-Length': contentLength };
+				}
+			}
+
 			let req;
 			if (this.protocol === 'https') {
-				req = https.request({ ...options, ...(requestOption?.signal && { signal: requestOption?.signal }) }, callback.bind(this)).on('error', (err) => {
+				req = https.request(requestOptions, callback.bind(this)).on('error', (err) => {
 					console.error(err);
 					reject({ statusCode: 500, body: err, headers: {} });
 				});
 			} else {
-				req = http.request({ ...options, ...(requestOption?.signal && { signal: requestOption?.signal }) }, callback.bind(this)).on('error', (err) => {
+				req = http.request(requestOptions, callback.bind(this)).on('error', (err) => {
 					console.error(err);
 					reject({ statusCode: 500, body: err, headers: {} });
 				});
