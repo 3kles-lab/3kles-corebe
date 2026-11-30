@@ -1,3 +1,10 @@
+## [6.1.2](http://gitlab.3kles.local/3kles/lib/corejs/3kles-corebe/compare/v6.1.1...v6.1.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* preserve JSON bodies in DELETE requests ([fbf5bbe](http://gitlab.3kles.local/3kles/lib/corejs/3kles-corebe/commit/fbf5bbee6d1185affc003be15f0fc026f52c060f))
+
 ## [6.1.1](http://gitlab.3kles.local/3kles/lib/corejs/3kles-corebe/compare/v6.1.0...v6.1.1) (2026-10-27)
 
 
