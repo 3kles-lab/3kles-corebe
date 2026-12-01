@@ -1,3 +1,10 @@
+# [6.2.0](http://gitlab.3kles.local/3kles/lib/corejs/3kles-corebe/compare/v6.1.2...v6.2.0) (2026-12-01)
+
+
+### Features
+
+* support callback service responses ([7da5656](http://gitlab.3kles.local/3kles/lib/corejs/3kles-corebe/commit/7da565670d3b617042b4cb700e3fb1dedff85478))
+
 ## [6.1.2](http://gitlab.3kles.local/3kles/lib/corejs/3kles-corebe/compare/v6.1.1...v6.1.2) (2026-11-30)
 
 
