@@ -1,4 +1,4 @@
-import { CookieOptions, RequestHandler } from 'express';
+import { CookieOptions, Request, RequestHandler, Response } from 'express';
 import { HttpMethod } from '../type';
 import { OpenApiOperation } from '../openapi';
 
@@ -21,7 +21,7 @@ interface ICookieOperation {
     action: 'set' | 'clear';
 }
 
-type ResponseType = 'json' | 'send' | 'end' | 'redirect' | 'download' | 'sendFile' | 'render' | 'stream';
+type ResponseType = 'json' | 'send' | 'end' | 'redirect' | 'download' | 'sendFile' | 'render' | 'stream' | 'callback';
 type RequestType = 'json' | 'stream';
 
 interface IServiceBaseResponse {
@@ -73,6 +73,14 @@ interface IStreamResponse extends IServiceBaseResponse {
     data: NodeJS.ReadableStream;
 }
 
+/** Sends and completes the HTTP response. */
+type ServiceCallback = (req: Request, res: Response) => void | Promise<void>;
+
+interface ICallbackResponse extends IServiceBaseResponse {
+    type: 'callback';
+    callback: ServiceCallback;
+}
+
 interface ServiceParam {
     path: string;
     method: HttpMethod;
@@ -80,7 +88,7 @@ interface ServiceParam {
     middlewares?: RequestHandler[];
     headerKeys?: string[];
     requestType?: RequestType;
-    responseType?: ResponseType;
+    responseType?: Exclude<ResponseType, 'callback'>;
     openapi?: OpenApiOperation;
 }
 
@@ -94,7 +102,8 @@ type ServiceResponse =
     | IDownloadResponse
     | ISendFileResponse
     | IRenderResponse
-    | IStreamResponse;
+    | IStreamResponse
+    | ICallbackResponse;
 
 type ExecuteOption = {
     abortSignal?: AbortSignal; // to stop process execution
@@ -115,5 +124,7 @@ export {
     ISendFileResponse,
     IRenderResponse,
     IStreamResponse,
+    ICallbackResponse,
+    ServiceCallback,
     RequestType,
 };

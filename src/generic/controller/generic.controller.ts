@@ -50,7 +50,7 @@ export class GenericController extends AbstractGenericController {
                 }
 
                 this.setResponseHeader(res, response);
-                this.handleResponse(type, req, res, response);
+                await this.handleResponse(type, req, res, response);
             } catch (err) {
                 next(err);
             } finally {
@@ -80,8 +80,16 @@ export class GenericController extends AbstractGenericController {
         }
     }
 
-    public handleResponse(type: string, req: express.Request, res: express.Response, response: ServiceResponse): void {
+    public handleResponse(
+        type: string,
+        req: express.Request,
+        res: express.Response,
+        response: ServiceResponse,
+    ): void | Promise<void> {
         switch (response.type) {
+            case 'callback':
+                return response.callback(req, res);
+
             case 'json':
                 res.status(response.statusCode || 200).json(
                     this.option?.formatResponse?.(type, req, res, this.parseResponse(response.data, type)) ??
