@@ -1,3 +1,12 @@
+## [6.2.1](http://gitlab.3kles.local/3kles/lib/corejs/3kles-corebe/compare/v6.2.0...v6.2.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @types/express to ^5.0.6 [security] ([62f82a1](http://gitlab.3kles.local/3kles/lib/corejs/3kles-corebe/commit/62f82a1d839a82aee9759f16902bdf312306f78f))
+* **deps:** update dependency compression to ^1.8.2 [security] ([68243c4](http://gitlab.3kles.local/3kles/lib/corejs/3kles-corebe/commit/68243c480ef22b00cbbc4042c0c04a960acf61e8))
+* **deps:** update dependency morgan to ^1.12.1 [security] ([5c1d008](http://gitlab.3kles.local/3kles/lib/corejs/3kles-corebe/commit/5c1d0089a01a686c82f98d831602cdce3b59d102))
+
 # [6.2.0](http://gitlab.3kles.local/3kles/lib/corejs/3kles-corebe/compare/v6.1.2...v6.2.0) (2026-12-01)
 
 
